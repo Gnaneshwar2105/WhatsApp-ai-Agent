@@ -1,0 +1,162 @@
+{
+  "name": "whatsapp agent",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b1805047-adbf-447f-91f4-d681995bbbc4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "=1045887231951018",
+        "recipientPhoneNumber": "+919949485436",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        576,
+        0
+      ],
+      "id": "53a6c0ce-0db9-4be3-b243-08785f293570",
+      "name": "Send message",
+      "webhookId": "41655544-545d-44d6-a24d-47fde4f400eb",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "p2Hcf57pz19GefAl",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        224
+      ],
+      "id": "f3cf8e7c-cad3-42dd-8c57-8484b5e4b3ab",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "yUwSpp7m7My6Y4Vs",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "53f95a99-1d0a-4b3b-a65b-8ca9d9314788",
+      "name": "WhatsApp Trigger",
+      "webhookId": "4c900168-0d95-4943-8063-0f58e6b1203e",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "NYkdzkY1OcKz0K6w",
+          "name": "WhatsApp OAuth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        368,
+        224
+      ],
+      "id": "f7e52669-a372-4ef9-ad6c-dd15e011b096",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "74d6240e-1631-4ea0-af1b-fcdd65bdbdb4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a43c8920d10f2b837dd86ad8fa2952f7c6359e241f50c957670bf8b56eed22e6"
+  },
+  "id": "N5CZ6yyeZkrRE7eI",
+  "tags": []
+}
